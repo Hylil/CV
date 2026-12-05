@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilal Ekmekçi</title>
+<meta name="description" content="Hilal Ekmekçi · BT destek ve robotik kodlama eğitmeni · İnteraktif CV">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-personal: warm, confident, clear; a person applying to an IT team
+   IDEA a help-desk service card: her CV behaves like a support ticket system she would run
+   PICTURE large portrait in a yellow ring on a flat purple field, then a live "destek talebi" console
+   COLOUR corporate cobalt blue field, energetic orange accent, cool light ground
+   TYPE Poppins (her CV headings) + Inter
+   LAYOUT laptop: purple band with portrait left, name and contacts right; phone: portrait, name, buttons stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f9,#0d1525);
+--card:light-dark(#ffffff,#16213a);
+--ink:light-dark(#14213d,#e8edf7);
+--soft:light-dark(#55607a,#a9b4cc);
+--line:light-dark(#e1e6ef,#27344f);
+--pu:#1a47b8;
+--pu2:light-dark(#1a47b8,#8fb0ff);
+--ye:#ff8a1f;
+--co:light-dark(#c9520a,#ffa25c);
+--tint:light-dark(#e8eefc,#1c2a4d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(26px,4vw,34px);color:var(--pu2);margin-bottom:6px}
+h3{font-size:18px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{color:var(--soft);max-width:60ch;margin-bottom:24px}
+
+/* hero */
+.hero{background:var(--pu);color:#fff;border-radius:0 0 40px 40px;padding-bottom:clamp(40px,6vw,80px)}
+.hgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.pic{width:clamp(170px,24vw,250px);aspect-ratio:1;border-radius:50%;border:7px solid var(--ye);object-fit:cover;display:block;box-shadow:0 0 0 10px rgba(255,255,255,.08)}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:800}
+.role{font-size:clamp(17px,2.2vw,21px);margin:10px 0 18px;color:#dbe5ff}
+.role b{color:#ffbf80;font-weight:600}
+.pitch{max-width:56ch;color:#eef3ff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;border:0;font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.b1{background:var(--ye);color:#2b1500}
+.b2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.b1:hover{background:#ffa04a}.b2:hover{background:rgba(255,255,255,.2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--soft)}
+nav a:hover{background:var(--tint);color:var(--pu2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:-34px;position:relative}
+.st{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 6px 20px rgba(20,40,90,.08)}
+.st b{display:block;font:800 clamp(34px,5vw,44px)/1 Poppins,sans-serif;color:var(--pu2)}
+.st b small{font-size:.5em;margin-left:4px}
+.st span{color:var(--soft);font-size:15px}
+
+/* experience */
+.tl{position:relative;display:flex;flex-direction:column;gap:14px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--line)}
+.job{position:relative;background:var(--card);border-radius:18px;border:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:-26px;top:24px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:4px solid var(--pu2)}
+.job.live::before{background:var(--ye);border-color:var(--pu)}
+.job summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.job summary::-webkit-details-marker{display:none}
+.job .meta{color:var(--co);font-weight:600;font-size:15px}
+.job .chev{grid-row:1/3;grid-column:2;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--pu2);transition:transform .25s}
+.job[open] .chev{transform:rotate(180deg)}
+.job ul{margin:0;padding:0 20px 18px 40px;display:flex;flex-direction:column;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 18px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--pu2)}
+
+/* skills */
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.tab[aria-selected=true]{background:var(--pu);border-color:var(--pu);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;text-align:left}
+.chip:hover{border-color:var(--pu2)}
+.chip[aria-pressed=true]{border-color:var(--co);background:color-mix(in srgb,var(--co) 12%,var(--card))}
+.used{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line);min-height:100%}
+.used h3{color:var(--pu2);margin-bottom:8px}
+.used p{color:var(--soft)}
+.used .where{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.used .where div{padding:10px 14px;border-radius:12px;background:var(--tint);font-weight:500}
+
+/* edu & more */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cd{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.cd .yr{display:inline-block;font-weight:600;font-size:14px;color:var(--co);margin-bottom:6px}
+.cd p{color:var(--soft);margin-top:4px}
+.cd.hl{background:var(--pu);color:#fff;border-color:var(--pu)}
+.cd.hl p{color:#dbe5ff}.cd.hl .yr{color:#ffbf80}
+.empty{border:2px dashed var(--line);background:transparent;display:grid;place-items:center;text-align:center;min-height:130px;color:var(--soft)}
+.empty svg{width:30px;height:30px;color:var(--line);margin-bottom:6px}
+
+/* closing */
+.end{background:var(--pu);color:#fff;border-radius:40px 40px 0 0;text-align:left}
+.end h2{color:#fff;font-size:clamp(30px,5vw,46px)}
+.end p{color:#dbe5ff;max-width:56ch;margin:10px 0 0}
+.cline{display:grid;gap:12px;margin-top:26px;max-width:620px}
+.cbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cbox small{display:block;color:#c6d4f7;font-size:13px}
+.cbox b{font-size:17px;overflow-wrap:anywhere}
+footer{background:var(--pu);color:#a9bdf0;text-align:center;font-size:13px;padding:0 16px 28px}
+
+@media(max-width:820px){.desk,.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.hgrid{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+.acts{justify-content:center}
+.pitch{margin:0 auto}
+.hero{border-radius:0 0 28px 28px}
+.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.st{padding:16px}
+.st span{font-size:14px}
+.end{border-radius:28px 28px 0 0}
+.tl{padding-left:22px}.job::before{left:-21px}.tl::before{left:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap hgrid">
+    <img class="pic" src="photo.jpg" alt="Hilal Ekmekçi">
+    <div>
+      <h1>Hilal Ekmekçi</h1>
+      <p class="role"><b>BT destek</b> · Robotik kodlama eğitmeni · BÖTE</p>
+      <p class="pitch">Bir bilgisayar açılmadığında, bir program takıldığında ya da biri "bu nasıl yapılıyor?" dediğinde devreye girmeyi seviyorum.</p>
+      <div class="acts">
+        <a class="btn b1" href="mailto:ekmekcihilal61@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>ekmekcihilal61@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band" style="padding-top:0;padding-bottom:0">
+  <div class="wrap stats">
+    <div class="st"><b data-n="3">3<small>yıl</small></b><span>fakülte genelinde teknik destek</span></div>
+    <div class="st"><b data-n="4.5">4,5<small>yıl</small></b><span>robotik kodlama öğretmenliği</span></div>
+  </div>
+</div>
+
+<nav aria-label="Bölümler"><div class="wrap">
+  <a href="#deneyim">Deneyim</a><a href="#yetenekler">Yetenekler</a><a href="#egitim">Eğitim</a><a href="#iletisim">İletişim</a>
+</div></nav>
+
+<main>
+<section class="band" id="deneyim">
+  <div class="wrap">
+    <h2>Deneyim</h2>
+    <p class="lead">Ayrıntıları görmek için bir karta dokunun.</p>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="yetenekler" style="padding-top:0">
+  <div class="wrap">
+    <h2>Yetenekler</h2>
+    <p class="lead">Bir yeteneğe dokunun, onu nerede kullandığımı görün.</p>
+    <div class="sk">
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="used" id="used" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="egitim" style="padding-top:0">
+  <div class="wrap">
+    <h2>Eğitim ve proje</h2>
+    <p class="lead">Bilgisayar ve Öğretim Teknolojileri Eğitimi (BÖTE), Bursa Uludağ Üniversitesi.</p>
+    <div class="cards">
+      <div class="cd"><span class="yr">2025 · devam ediyor</span><h3>Yüksek Lisans, BÖTE</h3><p>Bursa Uludağ Üniversitesi</p></div>
+      <div class="cd"><span class="yr">2025 mezunu</span><h3>Lisans, BÖTE</h3><p>Bursa Uludağ Üniversitesi</p></div>
+      <div class="cd hl"><span class="yr">2026 · Proje</span><h3>TÜBİTAK 4005 · Eğitmen</h3><p>Okul öncesi öğretmenlerine yapay zeka araçlarının kullanımını öğreten bir projede eğitmenlik.</p></div>
+      <div class="cd"><span class="yr">Dil</span><h3>İngilizce</h3><p>A2 seviyesi</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="band end" id="iletisim">
+  <div class="wrap">
+    <h2>Birlikte çalışalım</h2>
+    <div class="cline">
+      <div class="cbox"><div><small>E-posta</small><b>ekmekcihilal61@gmail.com</b></div><button class="btn b1" type="button" data-copy="ekmekcihilal61@gmail.com">Kopyala</button></div>
+    </div>
+  </div>
+</section>
+<footer>Hilal Ekmekçi · 2026</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const jobs=[
+ {t:'Robotik Kodlama Öğretmeni',m:'Algorya Akademi · 4,5 yıl · devam ediyor',live:1,open:1,
+  b:['4–18 yaş arası öğrencilere Arduino, blok tabanlı ve metin tabanlı kodlama dersleri veriyorum.','Teknik konuları her yaşa ve seviyeye uygun, sade bir dille anlatıyorum.'],
+  g:['Arduino','Blok tabanlı kodlama','Metin tabanlı kodlama','Sade anlatım']},
+ {t:'Kısmi Zamanlı Teknik Destek Öğrencisi',m:'BUÜ Eğitim Fakültesi, BÖTE · 3 yıl (lisans 2., 3. ve 4. sınıf)',
+  b:['Fakülte genelinde bilgisayar ve program kurulumu yaptım.','Laboratuvar bilgisayarlarının kontrolünü üstlendim.','Yazılım ve donanım kaynaklı sorunları çözdüm.'],
+  g:['Kurulum','Donanım','Yazılım sorunları','Laboratuvar yönetimi']}];
+const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+$('#jobs').innerHTML=jobs.map(j=>`<details class="job${j.live?' live':''}"${j.open?' open':''}><summary><h3>${j.t}</h3><span class="meta">${j.m}</span><span class="chev">${chev}</span></summary><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${j.g.map(x=>`<span class="tag">${x}</span>`).join('')}</div></details>`).join('');
+
+const T='Teknik Destek (BUÜ)',R='Robotik Kodlama (Algorya)',P='TÜBİTAK 4005';
+const skills={
+ 'Güçlü':[
+  ['Bilgisayar ve program kurulumu','Fakülte genelinde 3 yıl boyunca yaptığım ana iş.',[T]],
+  ['Yazılım ve donanım sorunlarını giderme','Laboratuvar ve ofis bilgisayarlarında çıkan sorunları çözdüm.',[T]],
+  ['Arduino, blok ve metin tabanlı kodlama öğretimi','4,5 yıldır 4–18 yaş arası öğrencilere ders veriyorum.',[R]]],
+ 'Temel':[
+  ['E-posta yönetimi ve yedekleme','Hesap ayarları, arşiv ve yedek alma.',[T]],
+  ['Windows ve donanım','Kurulum, ayar ve parça kontrolü.',[T,R]],
+  ['Ağ bilgisi','Bağlantı sorunlarında temel kontrolleri yapabiliyorum.',[T]],
+  ['Yapay zeka ile uygulamaya özellik ekleme','Yapay zeka araçlarını hem kullanıyor hem öğretiyorum.',[P]]],
+ 'Kişisel':[
+  ['Öğrenme isteği','Yeni araçları önce kendim öğrenip sonra başkalarına öğretiyorum.',[R,P]],
+  ['Net iletişim','Teknik konuları 4 yaşındaki bir çocuğa da, öğretmenlere de anlatabiliyorum.',[R,P]],
+  ['Sorumluluk alma','Laboratuvarların kontrolünü üstlendim.',[T]]]};
+let tab='Güçlü',pick=0;
+const rSk=()=>{
+ $('#tabs').innerHTML=Object.keys(skills).map(k=>`<button class="tab" role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${k}</button>`).join('');
+ $('#chips').innerHTML=skills[tab].map((s,n)=>`<button class="chip" type="button" data-n="${n}" aria-pressed="${n===pick}">${s[0]}</button>`).join('');
+ const s=skills[tab][pick];
+ $('#used').innerHTML=`<h3>${s[0]}</h3><p>${s[1]}</p><div class="where">${s[2].map(w=>`<div>${w}</div>`).join('')}</div>`;
+};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;pick=0;rSk()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pick=+b.dataset.n;rSk()});
+rSk();
+
+const toast=$('#toast');let tm;
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ let ok=true;try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){ok=false}
+ toast.textContent=ok?'Kopyalandı':'Kopyalanamadı, elle seçebilirsiniz';toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),1800);
+}));
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('.st b').forEach(el=>{
+  const end=+el.dataset.n,unit=el.querySelector('small').outerHTML,t0=performance.now(),d=1100;
+  const f=now=>{const p=Math.min(1,(now-t0)/d),v=end*(1-(1-p)**3);el.innerHTML=(end%1?v.toFixed(1).replace('.',','):Math.round(v))+unit;if(p<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+ });
+}
+}
+</script>
+</body>
+</html>
